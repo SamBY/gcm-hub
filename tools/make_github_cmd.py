@@ -8,9 +8,9 @@ setlocal enabledelayedexpansion
 cd /d "%~dp0"
 set "HOME=%~dp0"
 
-set "GIT=E:\Git\cmd\git.exe"
+set "GIT=D:\Git\cmd\git.exe"
 if not exist "%GIT%" set "GIT=git"
-set "SSH=E:\Git\usr\bin\ssh.exe"
+set "SSH=D:\Git\usr\bin\ssh.exe"
 
 set "GHUSER=%~1"
 if "%GHUSER%"=="" set /p "GHUSER=GitHub 用户名: "
