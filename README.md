@@ -48,7 +48,7 @@ Game Cheats Manager v2.5.5 的本地部署 + 现代化界面。官方程序负�
   1. 先在 <https://gitee.com/projects/new> 建一个**空仓库**（不要勾选「使用 README 初始化」）；
   2. 把仓库地址（如 `https://gitee.com/用户名/gcm-hub.git`）粘贴进去；
   3. 按提示输入 Gitee 用户名和密码（输入密码时不回显；开了两步验证就用「私人令牌」当密码）。
-- 凭据保存位置：`%USERPROFILE%\.git-credentials`（明文，想撤销就删掉这个文件）。
+- 凭据保存位置：`E:\GameCheats\.git-credentials`（明文，想撤销就删掉这个文件）。
 - 也可以手动：`git remote add origin <地址>` → `git push -u origin main`。
 - 改了 `推送到 Gitee.cmd` 的文案可编辑 `tools\make_push_cmd.py` 后运行它重新生成（脚本文件本身是 GBK 编码，cmd 才不乱码）。
 

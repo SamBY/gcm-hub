@@ -3,6 +3,9 @@ python/
 app/
 src/
 Git/
+
+# Gitee 账号凭据（便携存放于根目录，不入库）
+.git-credentials
 tools/PortableGit.7z.exe
 *.exe
 *.zip
