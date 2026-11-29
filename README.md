@@ -40,6 +40,18 @@ Game Cheats Manager v2.5.5 的本地部署 + 现代化界面。官方程序负�
 - 官方 GCM 自带更新：设置 → 检查更新，或直接运行 `app\GameCheatsManager\Updater.exe`。
 - Hub 的「更新」页会比对 GitHub Releases 最新 tag；有新版本时出现「下载并安装」按钮，走镜像下载便携包、解压替换，旧版本自动改名 `.bak`。
 
+## 版本管理（Git / Gitee）
+
+- **Git**：已安装 2.56.1 便携版在 `tools\Git\`，并写入用户 PATH（新开的终端 / 资源管理器里 `git` 可直接用；已打开的窗口需重开）。
+- **本地仓库**：`E:\GameCheats` 已 `git init`，主分支 `main`，含首版提交。`.gitignore` 排除了 `python\`、`app\`、`src\`、`tools\Git\`、压缩包与截图，仓库体积约 600 KB。
+- **推送到 Gitee**：双击 `推送到 Gitee.cmd` →
+  1. 先在 <https://gitee.com/projects/new> 建一个**空仓库**（不要勾选「使用 README 初始化」）；
+  2. 把仓库地址（如 `https://gitee.com/用户名/gcm-hub.git`）粘贴进去；
+  3. 按提示输入 Gitee 用户名和密码（输入密码时不回显；开了两步验证就用「私人令牌」当密码）。
+- 凭据保存位置：`%USERPROFILE%\.git-credentials`（明文，想撤销就删掉这个文件）。
+- 也可以手动：`git remote add origin <地址>` → `git push -u origin main`。
+- 改了 `推送到 Gitee.cmd` 的文案可编辑 `tools\make_push_cmd.py` 后运行它重新生成（脚本文件本身是 GBK 编码，cmd 才不乱码）。
+
 ## 常用接口（便于排查）
 
 ```
