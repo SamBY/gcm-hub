@@ -2,7 +2,7 @@
 python/
 app/
 src/
-Git/
+# （git 已安装在 E:\Git，不属于版本库）
 
 # Gitee 账号凭据（便携存放于根目录，不入库）
 .git-credentials

@@ -42,13 +42,13 @@ Game Cheats Manager v2.5.5 的本地部署 + 现代化界面。官方程序负�
 
 ## 版本管理（Git / Gitee）
 
-- **Git**：已安装 2.56.1 便携版在 `Git\`，并写入用户 PATH（新开的终端 / 资源管理器里 `git` 可直接用；已打开的窗口需重开）。
-- **本地仓库**：`E:\GameCheats` 已 `git init`，主分支 `main`，含首版提交。`.gitignore` 排除了 `python\`、`app\`、`src\`、`Git\`、压缩包与截图，仓库体积约 600 KB。
+- **Git**：已安装 2.56.1 便携版在 `E:\Git`，并写入用户 PATH（新开的终端 / 资源管理器里 `git` 可直接用；已打开的窗口需重开）。
+- **本地仓库**：`E:\GameCheats` 已 `git init`，主分支 `main`，含首版提交。`.gitignore` 排除了 `python\`、`app\`、`src\`、压缩包与截图，仓库体积约 600 KB。
 - **推送到 Gitee**：双击 `推送到 Gitee.cmd` →
   1. 先在 <https://gitee.com/projects/new> 建一个**空仓库**（不要勾选「使用 README 初始化」）；
   2. 把仓库地址（如 `https://gitee.com/用户名/gcm-hub.git`）粘贴进去；
   3. 按提示输入 Gitee 用户名和密码（输入密码时不回显；开了两步验证就用「私人令牌」当密码）。
-- 凭据保存位置：`E:\GameCheats\.git-credentials`（明文，想撤销就删掉这个文件）。
+- 凭据保存位置：`E:\.git-credentials`（明文，想撤销就删掉这个文件）。
 - 也可以手动：`git remote add origin <地址>` → `git push -u origin main`。
 - 改了 `推送到 Gitee.cmd` 的文案可编辑 `tools\make_push_cmd.py` 后运行它重新生成（脚本文件本身是 GBK 编码，cmd 才不乱码）。
 
@@ -60,7 +60,7 @@ Game Cheats Manager v2.5.5 的本地部署 + 现代化界面。官方程序负�
 - 通道配置：`E:\GameCheats\.ssh\config` 把 `github.com` 指到 `ssh.github.com:443`
 - 首次使用：把公钥粘贴到 <https://github.com/settings/keys>
 - 推送：双击 `推送到 GitHub.cmd` → 输入 GitHub 用户名 → 仓库名（默认 gcm-hub）→ 自动推 `main` 并挂上 `github` 远端
-- 一次提交可以同时推两个远端：`git push gitee main`、`git push github main`
+- 一次提交可以同时推两个远端：`git push origin main`（Gitee）、`git push github main`（GitHub）
 
 ## 常用接口（便于排查）
 

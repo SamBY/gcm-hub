@@ -7,7 +7,7 @@ chcp 936 >nul
 setlocal enabledelayedexpansion
 cd /d "%~dp0"
 
-set "GIT=%~dp0Git\cmd\git.exe"
+set "GIT=E:\Git\cmd\git.exe"
 if not exist "%GIT%" set "GIT=git"
 
 set "REMOTE=%~1"
@@ -35,7 +35,7 @@ if "%REMOTE%"=="" (
 
 "%GIT%" remote remove origin >nul 2>&1
 "%GIT%" remote add origin "%REMOTE%"
-"%GIT%" config credential.helper "store --file=%~dp0.git-credentials"
+"%GIT%" config credential.helper "store --file=E:\.git-credentials"
 
 echo.
 echo 正在推送到：%REMOTE%
