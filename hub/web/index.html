@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GCM Hub · 修改器中心</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<div class="bg">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+  <div class="noise"></div>
+</div>
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 7l8-4 8 4v10l-8 4-8-4z"/><path d="M12 3v18"/><path d="M4 7l8 4 8-4"/>
+      </svg>
+    </div>
+    <div class="brand-txt"><b>GCM</b><span>Hub</span></div>
+    <div class="live"><i></i></div>
+  </div>
+
+  <nav class="nav">
+    <button class="nav-item active" data-view="library">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+      <span>修改器库</span>
+    </button>
+    <button class="nav-item" data-view="catalog">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <span>在线目录</span>
+    </button>
+    <button class="nav-item" data-view="updates">
+      <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
+      <span>更新</span>
+    </button>
+    <button class="nav-item" data-view="settings">
+      <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg>
+      <span>设置</span>
+    </button>
+    <div class="nav-pill"></div>
+  </nav>
+
+  <div class="side-foot">
+    <button class="btn gcm-btn" id="openGcm">
+      <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      <span>打开官方 GCM</span>
+    </button>
+    <div class="ver">版本 <b id="gcmVer">…</b></div>
+  </div>
+</aside>
+
+<main class="main" id="main">
+  <header class="topbar">
+    <div>
+      <h1 id="pageTitle">修改器库</h1>
+      <p id="pageSub">正在加载…</p>
+    </div>
+    <div class="top-actions">
+      <div class="stat-pill"><span id="statLib">0</span><em>已安装</em></div>
+      <div class="stat-pill"><span id="statSize">0</span><em>占用</em></div>
+      <div class="stat-pill"><span id="statCat">0</span><em>目录</em></div>
+    </div>
+  </header>
+
+  <section class="view active" id="view-library">
+    <div class="toolbar">
+      <div class="search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="libSearch" placeholder="搜索已安装的修改器…" autocomplete="off">
+      </div>
+      <button class="btn ghost" id="libRefresh">
+        <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>刷新
+      </button>
+      <button class="btn ghost" id="libOpenDir">
+        <svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>目录
+      </button>
+    </div>
+    <div class="grid" id="libGrid"></div>
+  </section>
+
+  <section class="view" id="view-catalog">
+    <div class="hero-search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="catSearch" placeholder="搜索 4038 款游戏修改器，中英文皆可…" autocomplete="off">
+      <kbd>Ctrl K</kbd>
+    </div>
+    <p class="muted tiny" id="catHint">中文名、英文名、模糊拼写都可以：「霍格沃兹的遗产」也能找到《霍格沃茨之遗》。FLiNG 支持一键安装，其它来源点「官方安装」交给官方 GCM 的签名下载。</p>
+    <div class="chips" id="chips"></div>
+    <div class="list" id="catList"></div>
+    <div class="list-foot" id="catFoot"></div>
+  </section>
+
+  <section class="view" id="view-updates">
+    <div class="cards2">
+      <div class="panel" id="updPanel">
+        <div class="panel-h"><h2>应用更新</h2><span class="badge" id="updBadge">检查中</span></div>
+        <div class="verline"><span id="verCur">…</span><i>→</i><span id="verLatest">…</span></div>
+        <div class="notes" id="updNotes">正在向 GitHub 查询最新版本…</div>
+        <div class="panel-f"><button class="btn primary" id="updCheck">检查更新</button><button class="btn ghost" id="updOpen">打开发布页</button></div>
+      </div>
+      <div class="panel">
+        <div class="panel-h"><h2>目录数据</h2><span class="badge soft" id="catBadge">已缓存</span></div>
+        <p class="muted">目录数据来自 GCM 官方公共接口，可随时刷新为最新在线数据。</p>
+        <div class="verline"><span id="catCount">0</span><i>条</i><span id="catTime" class="muted">—</span></div>
+        <div class="panel-f"><button class="btn primary" id="catRefresh">刷新目录</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-settings">
+    <div class="cards2">
+      <div class="panel">
+        <div class="panel-h"><h2>路径</h2></div>
+        <label class="field"><span>修改器下载目录</span><input id="setPath" readonly></label>
+        <label class="field"><span>官方 GCM 程序</span><input id="setExe" readonly></label>
+        <div class="panel-f"><button class="btn ghost" id="setReveal">打开下载目录</button></div>
+      </div>
+      <div class="panel">
+        <div class="panel-h"><h2>外观</h2></div>
+        <div class="field"><span>主题色</span>
+          <div class="swatches" id="swatches">
+            <button class="sw on" data-a="#7c5cff" style="--c:#7c5cff"></button>
+            <button class="sw" data-a="#22d3ee" style="--c:#22d3ee"></button>
+            <button class="sw" data-a="#f472b6" style="--c:#f472b6"></button>
+            <button class="sw" data-a="#4ade80" style="--c:#4ade80"></button>
+            <button class="sw" data-a="#fbbf24" style="--c:#fbbf24"></button>
+          </div>
+        </div>
+        <div class="field switch-row"><span>界面动效</span><button class="switch on" id="fxToggle"></button></div>
+        <p class="muted tiny">关闭动效后卡片与页面切换将立即完成，适合低配设备。</p>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:16px">
+      <div class="panel-h"><h2>关于</h2><span class="badge soft">GCM Hub 1.0</span></div>
+      <p class="muted">GCM Hub 是本地界面层：修改器目录、在线更新由官方 GCM 负责，本界面提供实时目录浏览、一键安装与启动，两者共用同一份修改器目录。</p>
+      <div class="kv">
+        <div><span>官方 GCM</span><b id="aboutGcm">—</b></div>
+        <div><span>在线目录</span><b id="aboutCat">—</b></div>
+        <div><span>本地修改器</span><b id="aboutLib">—</b></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toasts" id="toasts"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

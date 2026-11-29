@@ -1,0 +1,35 @@
+# ---- 本地运行时 / 第三方二进制（体积大且与机器相关，不进版本库）----
+python/
+app/
+src/
+tools/Git/
+tools/PortableGit.7z.exe
+*.exe
+*.zip
+*.7z
+*.msi
+*.dll
+*.pyd
+
+# ---- 截图 ----
+shot*.png
+
+# ---- 运行时数据 ----
+hub/data/
+hub/ui_profile/
+hub/ui_profile*/
+__pycache__/
+*.pyc
+*.log
+
+# ---- 临时/探测文件 ----
+hub/probe_*.py
+hub/diff.txt
+*.html
+!hub/web/*.html
+
+# ---- 网页抓取残留 / 临时数据 ----
+chunks/
+gcm_api.json
+list.txt
+rel.json
