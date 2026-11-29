@@ -54,12 +54,13 @@ Game Cheats Manager v2.5.5 的本地部署 + 现代化界面。官方程序负�
 
 ### 同时推送到 GitHub
 
-本机 `github.com:443` 被阻断（TCP 连不上），但 `ssh.github.com:443` 可用，所以 GitHub 走 **SSH over 443**，不用装 GitHub 客户端：
+本机 `github.com:443` 直连被阻断，但 `ssh.github.com:443` 可用（v2rayN 的 `127.0.0.1:10808` 也能打通 443，已写入仓库配置 `http.https://github.com/.proxy` 作为 HTTPS 兜底），所以 GitHub 走 **SSH over 443**，不用装 GitHub 客户端：
 
 - 公钥：`E:\GameCheats\.ssh\id_ed25519.pub`（私钥同目录，已在 `.gitignore` 里，绝不入库）
 - 通道配置：`E:\GameCheats\.ssh\config` 把 `github.com` 指到 `ssh.github.com:443`
 - 首次使用：把公钥粘贴到 <https://github.com/settings/keys>
 - 推送：双击 `推送到 GitHub.cmd` → 输入 GitHub 用户名 → 仓库名（默认 gcm-hub）→ 自动推 `main` 并挂上 `github` 远端
+- **在线仓库**：<https://github.com/SamBY/gcm-hub>（`main` 已推送；SSH 免密，改完直接 `git push github main`）
 - 一次提交可以同时推两个远端：`git push origin main`（Gitee）、`git push github main`（GitHub）
 
 ## 常用接口（便于排查）
