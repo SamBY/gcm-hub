@@ -23,6 +23,19 @@ if "%REMOTE%"=="" (
   set /p "REMOTE=仓库地址: "
 )
 
+rem 去掉粘贴时可能带上的首尾空格和引号
+for /f "tokens=* delims= " %%a in ("%REMOTE%") do set "REMOTE=%%a"
+set "REMOTE=%REMOTE:"=%"
+set "REMOTE=%REMOTE: =%"
+
+if not "%REMOTE%"=="" if not "%REMOTE:~1,1%"==":" if not "%REMOTE:~0,1%"=="/" if not "%REMOTE:~0,4%"=="http" if not "%REMOTE:~0,3%"=="git" if not "%REMOTE:~0,3%"=="ssh" if not "%REMOTE:~0,4%"=="file" (
+  echo.
+  echo 仓库地址格式不对：%REMOTE%
+  echo 应该形如 https://gitee.com/用户名/gcm-hub.git
+  pause
+  exit /b 1
+)
+
 if "%REMOTE%"=="" (
   echo 没有提供仓库地址，已取消。
   pause
