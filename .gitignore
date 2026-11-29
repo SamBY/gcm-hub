@@ -36,3 +36,6 @@ chunks/
 gcm_api.json
 list.txt
 rel.json
+
+# 便携 SSH 私钥（绝不入库）
+.ssh/
