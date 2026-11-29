@@ -7,7 +7,7 @@ chcp 936 >nul
 setlocal enabledelayedexpansion
 cd /d "%~dp0"
 
-set "GIT=%~dp0tools\Git\cmd\git.exe"
+set "GIT=%~dp0Git\cmd\git.exe"
 if not exist "%GIT%" set "GIT=git"
 
 set "REMOTE=%~1"

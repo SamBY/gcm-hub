@@ -2,7 +2,7 @@
 python/
 app/
 src/
-tools/Git/
+Git/
 tools/PortableGit.7z.exe
 *.exe
 *.zip

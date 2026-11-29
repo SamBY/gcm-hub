@@ -42,8 +42,8 @@ Game Cheats Manager v2.5.5 的本地部署 + 现代化界面。官方程序负�
 
 ## 版本管理（Git / Gitee）
 
-- **Git**：已安装 2.56.1 便携版在 `tools\Git\`，并写入用户 PATH（新开的终端 / 资源管理器里 `git` 可直接用；已打开的窗口需重开）。
-- **本地仓库**：`E:\GameCheats` 已 `git init`，主分支 `main`，含首版提交。`.gitignore` 排除了 `python\`、`app\`、`src\`、`tools\Git\`、压缩包与截图，仓库体积约 600 KB。
+- **Git**：已安装 2.56.1 便携版在 `Git\`，并写入用户 PATH（新开的终端 / 资源管理器里 `git` 可直接用；已打开的窗口需重开）。
+- **本地仓库**：`E:\GameCheats` 已 `git init`，主分支 `main`，含首版提交。`.gitignore` 排除了 `python\`、`app\`、`src\`、`Git\`、压缩包与截图，仓库体积约 600 KB。
 - **推送到 Gitee**：双击 `推送到 Gitee.cmd` →
   1. 先在 <https://gitee.com/projects/new> 建一个**空仓库**（不要勾选「使用 README 初始化」）；
   2. 把仓库地址（如 `https://gitee.com/用户名/gcm-hub.git`）粘贴进去；
