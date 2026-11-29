@@ -43,7 +43,7 @@ Game Cheats Manager v2.5.5 的本地部署 + 现代化界面。官方程序负�
 ## 版本管理（Git / Gitee）
 
 - **Git**：已安装 2.56.1 便携版在 `D:\Git`，并写入用户 PATH（新开的终端 / 资源管理器里 `git` 可直接用；已打开的窗口需重开）。
-- **本地仓库**：`E:\GameCheats` 已 `git init`，主分支 `main`，含首版提交。`.gitignore` 排除了 `python\`、`app\`、`src\`、压缩包与截图，仓库体积约 600 KB。
+- **本地仓库**：`D:\GameCheats` 已 `git init`，主分支 `main`，含首版提交。`.gitignore` 排除了 `python\`、`app\`、`src\`、压缩包与截图，仓库体积约 600 KB。
 - **推送到 Gitee**：双击 `推送到 Gitee.cmd` →
   1. 先在 <https://gitee.com/projects/new> 建一个**空仓库**（不要勾选「使用 README 初始化」）；
   2. 把仓库地址（如 `https://gitee.com/用户名/gcm-hub.git`）粘贴进去；
@@ -56,8 +56,8 @@ Game Cheats Manager v2.5.5 的本地部署 + 现代化界面。官方程序负�
 
 本机 `github.com:443` 直连被阻断，但 `ssh.github.com:443` 可用（v2rayN 的 `127.0.0.1:10808` 也能打通 443，已写入仓库配置 `http.https://github.com/.proxy` 作为 HTTPS 兜底），所以 GitHub 走 **SSH over 443**，不用装 GitHub 客户端：
 
-- 公钥：`E:\GameCheats\.ssh\id_ed25519.pub`（私钥同目录，已在 `.gitignore` 里，绝不入库）
-- 通道配置：`E:\GameCheats\.ssh\config` 把 `github.com` 指到 `ssh.github.com:443`
+- 公钥：`D:\GameCheats\.ssh\id_ed25519.pub`（私钥同目录，已在 `.gitignore` 里，绝不入库）
+- 通道配置：`D:\GameCheats\.ssh\config` 把 `github.com` 指到 `ssh.github.com:443`
 - 首次使用：把公钥粘贴到 <https://github.com/settings/keys>
 - 推送：双击 `推送到 GitHub.cmd` → 输入 GitHub 用户名 → 仓库名（默认 gcm-hub）→ 自动推 `main` 并挂上 `github` 远端
 - **在线仓库**：<https://github.com/SamBY/gcm-hub>（`main` 已推送；SSH 免密，改完直接 `git push github main`）

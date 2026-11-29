@@ -1,5 +1,5 @@
 import sys
-pairs = [(b'E:\\Git', b'D:\\Git'), (b'E:\\.git-credentials', b'D:\\.git-credentials')]
+pairs = [(b'E:\\GameCheats', b'D:\\GameCheats'), (b'E:/GameCheats', b'D:/GameCheats')]
 for f in sys.argv[1:]:
     data = open(f, 'rb').read()
     new = data
