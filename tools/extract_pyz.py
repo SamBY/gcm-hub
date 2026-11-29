@@ -1,7 +1,7 @@
 import os, sys, zlib, marshal, tempfile
 from PyInstaller.archive.readers import CArchiveReader, ZlibArchiveReader
 
-exe = r"D:\GameCheats\portable\Game Cheats Manager.exe"
+exe = r"E:\GameCheats\portable\Game Cheats Manager.exe"
 arch = CArchiveReader(exe)
 names = list(arch.toc.keys())
 print("CArchive entries:", len(names))

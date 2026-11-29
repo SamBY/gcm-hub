@@ -1,4 +1,4 @@
-$cmd = Get-ChildItem 'D:\GameCheats' -Filter '*.cmd' | Where-Object { (Get-Content $_.FullName -Raw) -like '*server.py*' } | Select-Object -First 1
+$cmd = Get-ChildItem 'E:\GameCheats' -Filter '*.cmd' | Where-Object { (Get-Content $_.FullName -Raw) -like '*server.py*' } | Select-Object -First 1
 Write-Output ("launcher=" + $cmd.Name)
 Start-Process -FilePath $cmd.FullName
 Start-Sleep -Seconds 9
